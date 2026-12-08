@@ -1,7 +1,10 @@
-import react from '@vitejs/plugin-react'
+// config do vite (eh ele q roda o react)
 import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    port: 5173 // porta q combinei c/ a Samara
+  }
 })

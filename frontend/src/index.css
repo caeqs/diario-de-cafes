@@ -1,111 +1,263 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/* Samara: pode usar essas classes nas telas de login e cadastro tb */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* fontes carregadas no index.html */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  background-color: #f7f0e3;
+  color: #3b2416;
+  font-family: "Courier Prime", monospace;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h1, h2, h3 {
+  font-family: "Caveat", cursive;
+  color: #3b2416;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: 50px;
+  margin-top: 0;
+  margin-bottom: 2px;
 }
+
 h2 {
+  font-size: 36px;
+}
+
+h3 {
+  font-size: 28px;
+}
+
+/* deixa o conteudo centralizado */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 34px 24px 60px 24px; /* em cima mais folga e embaixo mais ainda */
+}
+
+.subtitulo {
+  color: #7b4a2e;
+  margin-top: 0;
+  margin-bottom: 26px;
+}
+
+/* ===== TOPO ===== */
+.topo {
+  background-color: #3b2416;
+  color: #f7f0e3;
+  padding: 14px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #f7f0e3;
+  font-family: "Caveat", cursive;
+  font-size: 32px;
+  text-decoration: none;
+}
+
+.topo-direita {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ===== BOTOES ===== */
+.botao {
+  background-color: #7b4a2e;
+  color: white;
+  border: 2px solid #3b2416;
+  border-radius: 8px;
+  padding: 9px 18px;
+  cursor: pointer;
+  font-family: "Courier Prime", monospace;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.botao:hover {
+  background-color: #3b2416;
+}
+
+.botao-claro {
+  background-color: #e8d5b9;
+  color: #3b2416;
+}
+
+.botao-claro:hover {
+  background-color: #d8c2a0;
+}
+
+.botao-perigo {
+  background-color: #b33a3a;
+}
+
+.botao-perigo:hover {
+  background-color: #8f2d2d;
+}
+
+.botoes {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background-color: white;
+  border: 2px solid #3b2416;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #3b2416; /* sombra reta, sem desfoque */
+  padding: 18px 20px 22px 20px;
+  margin-bottom: 26px;
+}
+
+/* grade dos cafes no feed (3 por linha) */
+.grade-cafes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 24px; /* entre as linhas um pouco mais q entre as colunas */
+}
+
+.card-cafe {
+  text-decoration: none;
+  color: #3b2416;
+}
+
+/* no hover so muda a cor do fundo */
+.card-cafe:hover {
+  background-color: #fdf3e1;
+}
+
+.card-cafe img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 2px solid #3b2416;
+  border-radius: 8px;
+}
+
+/* ===== BUSCA ===== */
+.barra-busca {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.barra-busca input {
+  flex: 1;
+  padding: 11px 14px;
+  border: 2px solid #3b2416;
+  border-radius: 8px;
+  font-family: "Courier Prime", monospace;
+  font-size: 15px;
+}
+
+/* ===== DETALHE ===== */
+.link-voltar {
+  color: #7b4a2e;
+  display: inline-block;
+  margin-bottom: 22px;
+  font-weight: bold;
+}
+
+.detalhe-cafe {
+  display: flex;
+  gap: 30px;
+}
+
+/* foto com borda branca grossa, tipo foto revelada */
+.detalhe-cafe img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  background-color: white;
+  padding: 10px;
+  border: 2px solid #3b2416;
+}
+
+.media {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* ===== FORMS ===== */
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-grupo label {
+  font-family: "Caveat", cursive;
   font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+  padding: 11px 14px;
+  border: 2px solid #3b2416;
+  border-radius: 8px;
+  font-family: "Courier Prime", monospace;
+  font-size: 15px;
+}
+
+/* ===== MENSAGENS ===== */
+.mensagem-erro {
+  color: #b33a3a;
+  font-weight: bold;
+}
+
+.mensagem-sucesso {
+  color: #3c7a3c;
+  font-weight: bold;
+}
+
+/* ===== AVALIACOES ===== */
+.avaliacao-topo {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* nome de quem avaliou em letra de mao */
+.avaliacao-topo strong {
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+}
+
+.data {
+  color: #7b4a2e;
+  font-size: 13px;
+}
+
+/* ===== CELULAR / TELA PEQUENA ===== */
+/* em tela menor vira 2 cafes por linha, e no cel 1 so */
+@media (max-width: 800px) {
+  .grade-cafes {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
-p {
-  margin: 0;
-}
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+@media (max-width: 550px) {
+  .grade-cafes {
+    grid-template-columns: 1fr;
+  }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  .detalhe-cafe {
+    flex-direction: column;
+  }
+
+  .detalhe-cafe img {
+    width: 100%;
+  }
 }
