@@ -6,66 +6,44 @@ const reviewService = new ReviewService();
 
 export class ReviewController{
 
-    async create(req: Request,res: Response)
+    async create(req: Request, res: Response)
     {
-
         const user =
             res.locals.user as AuthPayload;
 
         const dados = req.body;
-        await reviewService.create(dados,user.id);
-        res.status(200).send();
+        const review = await reviewService.create(dados, user.id);
+        res.status(201).json(review);
     }
 
     async delete(req: Request, res: Response)
     {
-           const user =
+        const user =
             res.locals.user as AuthPayload;
 
         const id = Number(req.params.id);
-        await reviewService.delete(id,user.id);
-        res.status(200).send();
+        await reviewService.delete(id, user.id);
+        res.status(204).send();
     }
 
-    async update(req:Request, res:Response)
+    async update(req: Request, res: Response)
     {
-
         const user =
             res.locals.user as AuthPayload;
 
         const id = Number(req.params.id);
         const dados = req.body;
-        await reviewService.update(id,user.id,dados);
-        res.status(200).send();
-    }
-
-    async findAll(req:Request, res:Response)
-    {
-        const user =
-            res.locals.user as AuthPayload;
-
-        const reviews = await reviewService.findAll(user.id);
-        res.status(200).json(reviews);
-    }
-
-    async findById(req:Request, res:Response)
-    {
-        
-        const user =
-            res.locals.user as AuthPayload;
-        const id = Number(req.params.id);
-        const review = await reviewService.findById(id,user.id);
+        const review = await reviewService.update(id, user.id, dados);
         res.status(200).json(review);
     }
-
 
     async findByCoffee(req: Request, res: Response)
     {
         const user =
             res.locals.user as AuthPayload;
 
-        const apiId = Number(req.params.apiId);
-        const reviews = await reviewService.findByCoffeeApiId(apiId, user.id);
+        const coffeeId = Number(req.params.coffeeId);
+        const reviews = await reviewService.findByCoffee(coffeeId, user.id);
         res.status(200).json(reviews);
     }
 
