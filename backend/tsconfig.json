@@ -9,7 +9,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "sourceMap": true,
-    "types": ["node", "express"],
+    "types": ["node", "express", "vite/client"],
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
