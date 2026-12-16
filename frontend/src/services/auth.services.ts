@@ -1,5 +1,4 @@
-import { LoginDTO, LoginResponse } from "@/tipos/auth";
-
+import type { LoginDTO, LoginResponse } from "../tipos/auth";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
