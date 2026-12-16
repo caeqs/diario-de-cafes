@@ -1,40 +1,50 @@
 import { prisma } from "../prisma/client.js";
 
-export class ReviewService{
 
-    async create(dados: {coffeeId: number; nota: number; comentario: string; nomeUsuario: string;}, userId: number)
+interface CafeApiResponse {
+    title?: string;
+    description?: string;
+    ingredients?: string[];
+    image?: string;
+}
+
+export class ReviewService {
+
+    async create(dados: { coffeeId: number; nota: number; comentario: string; nomeUsuario: string; }, userId: number)
     {
-        // se o café ainda não está no nosso banco, busca na API e salva
-        const existe = await prisma.coffee.findUnique({
+        // 1. Procura o café pelo apiId (ID da API externa)
+        let cafeNoBanco = await prisma.coffee.findUnique({
             where: { apiId: dados.coffeeId },
         });
 
-        if(!existe)
+        // 2. Se ainda não existe no SQLite, busca na API e salva
+        if (!cafeNoBanco)
         {
             const resposta = await fetch("https://api.sampleapis.com/coffee/hot/" + dados.coffeeId);
-            const cafe = await resposta.json();
+            const cafe = await resposta.json() as CafeApiResponse;
 
-            if(!cafe.title)
+            if (!cafe.title)
             {
                 throw new Error("Café não encontrado");
             }
 
-            await prisma.coffee.upsert({
+            cafeNoBanco = await prisma.coffee.upsert({
                 where: { apiId: dados.coffeeId },
                 update: {},
                 create: {
                     apiId: dados.coffeeId,
                     title: cafe.title,
-                    description: cafe.description,
-                    ingredients: cafe.ingredients.join(", "),
-                    image: cafe.image,
+                    description: cafe.description || "",
+                    ingredients: Array.isArray(cafe.ingredients) ? cafe.ingredients.join(", ") : "",
+                    image: cafe.image || "",
                 },
             });
         }
 
+        // 3. Usa o cafeNoBanco.id (ID interno do SQLite) para satisfazer a Foreign Key
         return await prisma.review.create({
-            data:{
-                coffeeId: dados.coffeeId,
+            data: {
+                coffeeId: cafeNoBanco.id,
                 nota: dados.nota,
                 comentario: dados.comentario,
                 nomeUsuario: dados.nomeUsuario,
@@ -53,10 +63,10 @@ export class ReviewService{
         });
     }
 
-    async update(id: number, userId: number, dados: {nota: number; comentario: string;})
+    async update(id: number, userId: number, dados: { nota: number; comentario: string; })
     {
         return await prisma.review.update({
-            where:{
+            where: {
                 id,
                 userId,
             },
@@ -64,11 +74,21 @@ export class ReviewService{
         });
     }
 
-    async findByCoffee(coffeeId: number, userId: number)
+    async findByCoffee(apiCoffeeId: number, userId: number)
     {
+        // Busca o café no banco pelo apiId que veio da URL do front-end
+        const cafeNoBanco = await prisma.coffee.findUnique({
+            where: { apiId: apiCoffeeId },
+        });
+
+        // Se ninguém avaliou esse café ainda, ele não está no banco -> retorna lista vazia
+        if (!cafeNoBanco) {
+            return [];
+        }
+
         const reviews = await prisma.review.findMany({
             where: {
-                coffeeId
+                coffeeId: cafeNoBanco.id
             },
             orderBy: {
                 createdAt: "desc"
@@ -80,5 +100,4 @@ export class ReviewService{
             minha: r.userId === userId,
         }));
     }
-
 }
