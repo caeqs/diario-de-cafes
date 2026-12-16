@@ -17,7 +17,7 @@ async function request(caminho: string, opcoes: RequestInit = {}) {
 }
 
 export async function getReviews(coffeeId: number): Promise<Review[]> {
-  const response = await request(`/reviews/${coffeeId}`);
+  const response = await request(`/reviews/cafe/${coffeeId}`);
   return response.json();
 }
 
