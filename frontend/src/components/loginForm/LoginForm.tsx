@@ -1,19 +1,17 @@
-import { loginSchema } from "../../schemas/login.schema";
+import { loginSchema } from "../../app/schemas/login.schema";
 import { login } from "../../services/auth.services";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import React, { useState } from "react";
 import { toast } from "sonner";
 import "./LoginForm.css";
 
-export default function LoginForm()
-{
+export default function LoginForm() {
     const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
 
-    async function handleSubmit(e: React.SyntheticEvent)
-    {
+    async function handleSubmit(e: React.SyntheticEvent) {
         e.preventDefault();
 
         const result = loginSchema.safeParse({ email, senha });
@@ -24,7 +22,11 @@ export default function LoginForm()
         }
 
         try {
-            await login({ email, senha });
+            const data: any = await login({ email, senha });
+            if (data.usuario) {
+                localStorage.setItem("usuarioId", String(data.usuario.id));
+                localStorage.setItem("nomeUsuario", data.usuario.nomeUsuario);
+            }
             toast.success("Login realizado");
             navigate("/");
         } catch {
@@ -34,13 +36,7 @@ export default function LoginForm()
 
     return (
         <form onSubmit={handleSubmit} className="login-form">
-            <img
-                src="/logo-tmdb.svg"
-                alt="Logo TMDB"
-                width={200}
-                height={40}
-                className="logo-img"
-            />
+            <h2>Entrar no Diário de Cafés</h2>
             <div className="div-input">
                 <input
                     type="email"
@@ -60,7 +56,11 @@ export default function LoginForm()
                 />
             </div>
 
-            <button>Entrar</button>
+            <button type="submit">Entrar</button>
+
+            <p style={{ textAlign: "center" }}>
+                Não tem conta? <Link to="/cadastro">Cadastre-se aqui</Link>
+            </p>
         </form>
     );
 }
