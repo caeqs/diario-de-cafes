@@ -37,13 +37,11 @@ export class ReviewController{
         res.status(200).json(review);
     }
 
-    async findByCoffee(req: Request, res: Response)
+  async findByCoffee(req: Request, res: Response)
     {
-        const user =
-            res.locals.user as AuthPayload;
-
+        const user = res.locals.user as AuthPayload | undefined;
         const coffeeId = Number(req.params.coffeeId);
-        const reviews = await reviewService.findByCoffee(coffeeId, user.id);
+        const reviews = await reviewService.findByCoffee(coffeeId, user?.id ?? 0);
         res.status(200).json(reviews);
     }
 
