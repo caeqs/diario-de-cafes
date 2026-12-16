@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { ReviewService } from "../services/review.service.ts";
-import { AuthPayload } from "../tipos/auth-payload.ts";
+import { ReviewService } from "../services/review.service.js";
+import { AuthPayload } from "../tipos/auth-payload.js";
 
 const reviewService = new ReviewService();
 
