@@ -1,5 +1,5 @@
 
-import { createSchema } from "../../schemas/create.schema";
+import { createSchema } from "../../app/schemas/create.schema";
 import { create } from "../../services/auth.services";
 import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
