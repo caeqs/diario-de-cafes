@@ -15,7 +15,7 @@ export default function LoginForm() {
         e.preventDefault();
 
         const result = loginSchema.safeParse({ email, senha });
-
+        
         if (!result.success) {
             toast.error(result.error.issues[0].message);
             return;
@@ -23,6 +23,7 @@ export default function LoginForm() {
 
         try {
             const data: any = await login({ email, senha });
+            localStorage.setItem("token", data.token);
             if (data.usuario) {
                 localStorage.setItem("usuarioId", String(data.usuario.id));
                 localStorage.setItem("nomeUsuario", data.usuario.nomeUsuario);
