@@ -2,8 +2,7 @@
 // Samara: aqui vc coloca as rotas /login e /cadastro
 // e a rota privada em volta das minhas duas paginas (/ e /cafe/:id)
 
-
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Topo from './components/Topo.jsx'
 import Cafes from './pages/Cafes.jsx'
 import Detalhe from './pages/Detalhe.jsx'
@@ -13,8 +12,9 @@ import { Toaster } from 'sonner'
 
 
 function RotaPrivada({ children }) {
-  const usuarioId = localStorage.getItem('usuarioId')
-  return usuarioId ? children : <Navigate to="/login" replace />
+  const token = localStorage.getItem('token')
+  console.log('RotaPrivada rodou! Token:', token)
+  return token ? children : <Navigate to="/login" replace />
 }
 
 function App() {
@@ -28,10 +28,10 @@ function App() {
           <Route path="/login" element={<LoginForm />} />
           <Route path="/cadastro" element={<CreateForm />} />
           {/* pag inicial = feed dos cafes */}
-          <Route path="/" element={<Cafes />} />
+          <Route path="/" element={<RotaPrivada><Cafes /></RotaPrivada>} />
 
           {/* detalhe, o :id muda conforme o cafe q clicou */}
-          <Route path="/cafe/:id" element={<Detalhe />} />
+          <Route path="/cafe/:id" element={<RotaPrivada><Detalhe /></RotaPrivada>} />
         </Routes>
       </main>
     </div>
