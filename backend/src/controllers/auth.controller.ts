@@ -33,6 +33,7 @@ export class AuthController {
 
             res.json({
                 success: true,
+                token: resposta.token,
                 usuario: {
                     id: payload?.id,
                     email: email,
