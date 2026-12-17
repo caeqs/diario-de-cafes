@@ -5,7 +5,13 @@ import jwt from "jsonwebtoken"
 export class AuthService{
 
     async create(email: string, senha: string)
+
     {
+        if(senha.length < 4) {
+        throw new Error(
+            "A senha precisa ter pelo menos 4 dígitos"
+        );}
+        
         const existeUser = await prisma.user.findUnique({
             where: {email}
         });
