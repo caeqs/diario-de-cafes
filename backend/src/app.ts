@@ -8,9 +8,9 @@ const app = express();
 
 app.use(express.json());
 app.use(cors({
-    origin: ["http://localhost:3000", "http://localhost:5173"],
+    origin: ["http://localhost:3001", "http://localhost:5173"],
     credentials: true,
-})); //Cors um pouco mais seguro do que fizemos em aula. Especifiquei o domínio do Next "localhost:3000"
+})); //Cors um pouco mais seguro do que fizemos em aula. Especifiquei o domínio do Next "localhost:3001"
 
 app.use(cookieParser()); //O token JWT fica salvo no cookie, e a lib cookieParser permite fazer a manipulação
 app.use('/reviews',reviewRoutes);

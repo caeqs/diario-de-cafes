@@ -94,7 +94,7 @@ A repository with `prisma.compute.ts` or a `compute:deploy` script was set up fo
 
 ### 3. Runtime (CRITICAL)
 
-- `runtime-bind-all-interfaces` - Listen on the port in `PORT` (in Composer, `service.port()`, default 3000) and bind `0.0.0.0`. A loopback listener is unreachable.
+- `runtime-bind-all-interfaces` - Listen on the port in `PORT` (in Composer, `service.port()`, default 3001) and bind `0.0.0.0`. A loopback listener is unreachable.
 - `runtime-bun` - Composer services run on Bun. By default (`dependencies: "bundled"`) a Composer deploy ships only the build output, never the project's `node_modules`, so the build must inline every dependency except runtime built-ins. A build that leaves packages as imports (`tsc`, Astro's Node adapter) sets `dependencies: "external"` on `node()`. A deploy without Composer uploads the files and `node_modules` packages the start command loads.
 - `runtime-first-byte-60s` - A request that sends no bytes for 60 seconds gets `504 Gateway Time-out` and is cancelled. Respond first, then continue under `waitUntil` or from a queue.
 - `runtime-sleep` - Idle instances are snapshotted and resumed. Timers and floating promises can stall. `waitUntil` and `KeepAwakeGuard` from `@prisma/compute` keep an instance awake on a best-effort basis; they do not make work durable.

@@ -18,12 +18,12 @@ A deploy can converge cleanly and still serve nothing: a loopback listener is un
 
 ## Host and Port
 
-- Listen on the port in `PORT`. In a Composer service, `service.port()` returns it (default 3000). A `port` in the `service` section of `prisma.config.ts` sets it for a service without Composer.
+- Listen on the port in `PORT`. In a Composer service, `service.port()` returns it (default 3001). A `port` in the `service` section of `prisma.config.ts` sets it for a service without Composer.
 - Bind `0.0.0.0`. Compute routes external HTTP to the VM; a `localhost` or `127.0.0.1` listener looks started but is unreachable.
 
 ```ts
 Bun.serve({ port: service.port(), hostname: "0.0.0.0", fetch: handler }); // Composer
-app.listen(Number(process.env.PORT ?? 3000), "0.0.0.0");           // without Composer
+app.listen(Number(process.env.PORT ?? 3001), "0.0.0.0");           // without Composer
 ```
 
 ## 60 Seconds to First Byte

@@ -35,7 +35,7 @@ What the app must do:
 - Listen on the port in `PORT` and bind `0.0.0.0`:
 
   ```typescript
-  app.listen(Number(process.env.PORT ?? 3000), "0.0.0.0");
+  app.listen(Number(process.env.PORT ?? 3001), "0.0.0.0");
   ```
 
 - Read its database and secrets from environment variables, set on the project with

@@ -4,7 +4,7 @@ import { create } from "../../services/auth.services";
 import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import { toast } from "sonner";
-import "../loginForm/loginForm.css";
+import "../loginForm/LoginForm.css";
 
 export default function CreateForm()
 {
