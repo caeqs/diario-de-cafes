@@ -5,8 +5,8 @@ import type { AuthPayload } from "../tipos/auth-payload.js";
 
 export function authMiddleware(req:Request, res:Response, next: NextFunction)
 {
-    const token = req.cookies?.token || req.headers.authorization;
-
+    const authHeader = req.headers.authorization;
+    const token = req.cookies?.token || (authHeader?.startsWith("Bearer ") ? authHeader.split(" ")[1] : authHeader);
     if(!token)
     {
         return res.status(400).json({
