@@ -26,6 +26,7 @@ function App() {
       <main className="container">
         <Routes>
           <Route path="/login" element={<LoginForm />} />
+          /* envolvendo cafes e detalhes com rota privada */
           <Route path="/cadastro" element={<CreateForm />} />
           {/* pag inicial = feed dos cafes */}
           <Route path="/" element={<RotaPrivada><Cafes /></RotaPrivada>} />
