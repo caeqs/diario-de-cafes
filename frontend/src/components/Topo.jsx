@@ -19,11 +19,13 @@ function Topo() {
     <header className="topo">
       <Link to="/" className="logo">☕ Diário de Cafés</Link>
 
+      {token && (
       <div className="topo-direita">
         {/* so mostra o nome se tiver alguem logado */}
         {nomeUsuario && <span>Olá, {nomeUsuario}!</span>}
         <button className="botao botao-claro" onClick={sair}>Sair</button>
       </div>
+      )}
     </header>
   )
 }
