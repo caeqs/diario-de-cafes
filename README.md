@@ -12,6 +12,15 @@ O Diário de Cafés é um site para quem gosta de café registrar e compartilhar
 - editar e excluir as próprias avaliações
 - ver as avaliações de outras pessoas
 
+## Telas
+<img width="1440" height="900" alt="Captura de Tela 2026-12-17 às 14 49 40" src="https://github.com/user-attachments/assets/d711a397-b0e7-45d1-bf62-e0ab172c2e6f" />
+<img width="1440" height="900" alt="Captura de Tela 2026-12-17 às 14 49 53" src="https://github.com/user-attachments/assets/fd227e75-82fc-4b9a-942a-68a2f9a907a3" />
+<img width="1440" height="900" alt="Captura de Tela 2026-12-17 às 14 50 01" src="https://github.com/user-attachments/assets/55d2b7f7-8df8-40a7-9800-e80730064436" />
+<img width="1440" height="900" alt="Captura de Tela 2026-12-17 às 14 50 16" src="https://github.com/user-attachments/assets/21807231-13a9-4701-8091-0d96b8c98500" />
+<img width="1440" height="900" alt="Captura de Tela 2026-12-17 às 14 50 23" src="https://github.com/user-attachments/assets/3c718c86-1e19-487d-9961-1b85243563c2" />
+<img width="1440" height="900" alt="Captura de Tela 2026-12-17 às 14 50 30" src="https://github.com/user-attachments/assets/b4e38eb7-3e11-4f2e-bf3e-15001671b9fd" />
+<img width="1440" height="900" alt="Captura de Tela 2026-12-17 às 14 50 40" src="https://github.com/user-attachments/assets/46155d8c-41e2-4a15-905f-72783aed4da5" />
+
 ## Tecnologias
 
 - **Frontend:** React, Vite, React Router, Zod e CSS
