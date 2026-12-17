@@ -1,7 +1,7 @@
 
 import { createSchema } from "../../app/schemas/create.schema";
 import { create } from "../../services/auth.services";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import React, { useState, useEffect } from "react";
 import { toast } from "sonner";
 import "../loginForm/LoginForm.css";
@@ -50,6 +50,7 @@ export default function CreateForm()
     return(
 
         <form onSubmit={handleSubmit} className="login-form">
+            <h2>Cadastre-se no Diário de Cafés!</h2>
             <div className="div-input">
                 <input 
                 type="email" 
@@ -78,6 +79,8 @@ export default function CreateForm()
             </div>
 
             <button>Criar Conta</button>
+            <p style={{ textAlign: "center" }}>Já tem uma conta? <Link to="/login">Faça o login</Link>
+</p>
         </form>
     )
 
