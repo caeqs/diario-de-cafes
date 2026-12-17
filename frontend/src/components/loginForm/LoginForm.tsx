@@ -1,12 +1,20 @@
 import { loginSchema } from "../../app/schemas/login.schema";
 import { login } from "../../services/auth.services";
 import { useNavigate, Link } from "react-router-dom";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { toast } from "sonner";
 import "./LoginForm.css";
 
 export default function LoginForm() {
     const navigate = useNavigate();
+
+    // se já estiver logado, redireciona para a home
+    useEffect(() => {
+        if (localStorage.getItem("token")) {
+            navigate("/", { replace: true });
+        }
+    }, [navigate]);
+
 
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");

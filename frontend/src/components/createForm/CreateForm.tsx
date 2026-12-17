@@ -2,7 +2,7 @@
 import { createSchema } from "../../app/schemas/create.schema";
 import { create } from "../../services/auth.services";
 import { useNavigate } from "react-router-dom";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { toast } from "sonner";
 import "../loginForm/LoginForm.css";
 
@@ -10,6 +10,11 @@ export default function CreateForm()
 {
 
     const navigate = useNavigate();
+    useEffect(() => {
+            if (localStorage.getItem("token")) {
+                navigate("/", { replace: true });
+            }
+        }, [navigate]);
 
     const [email, setEmail] =  useState("");
     const [senha, setSenha] =  useState("");
