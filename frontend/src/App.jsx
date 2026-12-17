@@ -13,7 +13,6 @@ import { Toaster } from 'sonner'
 
 function RotaPrivada({ children }) {
   const token = localStorage.getItem('token')
-  console.log('RotaPrivada rodou! Token:', token)
   return token ? children : <Navigate to="/login" replace />
 }
 
