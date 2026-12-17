@@ -68,3 +68,8 @@ Abra http://localhost:5173
 
 - Ana Clara Caetano: [caeqs](https://github.com/caeqs)
 - Samara Feitosa: [SamaraFeitosa](https://github.com/SamaraFeitosa)
+
+## Divisão do trabalho
+
+- **Ana Clara:** telas de cafés e avaliações, CSS
+- **Samara:** backend, banco de dados, login
